@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Row Contact</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>Row Contact</h1><p id="seal">Original seal intact</p></header>
+<main>
+  <section class="bench" aria-labelledby="relay-title"><header><h2 id="relay-title">Relay panel</h2><p id="source-label"></p></header>
+    <div class="matrix" aria-label="Relay matrix with row and column bus keys">
+      <div data-place="C1"><button data-key="C1">C1</button></div><div data-place="C2"><button data-key="C2">C2</button></div><div data-place="C3"><button data-key="C3">C3</button></div>
+      <div data-place="R1"><button data-key="R1">R1</button></div><div data-place="R2"><button data-key="R2">R2</button></div><div data-place="R3"><button data-key="R3">R3</button></div>
+      <div class="lamp" data-lamp="A"></div><div class="lamp" data-lamp="B"></div><div class="lamp" data-lamp="C"></div>
+      <div class="lamp" data-lamp="D"></div><div class="lamp" data-lamp="E"></div><div class="lamp" data-lamp="F"></div>
+      <div class="lamp" data-lamp="G"></div><div class="lamp" data-lamp="H"></div><div class="lamp" data-lamp="I"></div>
+    </div>
+    <div class="actions"><label>Original board <select id="source"><option value="intact">Tern · intact</option><option value="lifted">Sable · lifted</option></select></label><button id="mount">Mount board</button><button id="wedge">Open seal and fit wedge</button></div>
+    <div id="feedback" class="live" aria-live="polite"></div>
+  </section>
+  <section class="panel"><h2>Reachable patterns</h2><p id="reach"></p><p id="corners"></p><p id="path"></p><p id="last"></p></section>
+  <section class="panel"><h2>Shift records</h2><ol id="log"></ol>
+    <div class="actions"><button id="archive">Archive witness</button><label>Export <select id="view"><option value="current">Current witness</option></select></label><button id="png">Witness PNG</button><button id="csv">Pulse CSV</button><button id="witness">Witness JSON</button></div>
+    <div class="actions"><button id="save">Save shift</button><label>Open shift <input type="file" id="open" accept="application/json,.json"></label><label>Verify witness <input type="file" id="verify" accept="image/png"></label></div>
+    <p id="audit" class="live" aria-live="polite"></p>
+  </section>
+</main><script type="module" src="src/app.mjs"></script></body></html>
