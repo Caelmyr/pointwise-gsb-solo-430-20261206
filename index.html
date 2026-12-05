@@ -19,4 +19,22 @@
     <div class="actions"><button id="save">Save shift</button><label>Open shift <input type="file" id="open" accept="application/json,.json"></label><label>Verify witness <input type="file" id="verify" accept="image/png"></label></div>
     <p id="audit" class="live" aria-live="polite"></p>
   </section>
+  <section class="panel"><h2>Ticket planner</h2>
+    <div class="actions"><label>Real-press cap <select id="cap"><option value="4">4 beats</option><option value="2">2 beats</option></select></label><button id="plan">Draft admissible plan</button></div>
+    <p id="plan-result" class="live"></p>
+    <ol id="plan-frontier" class="plan-list"></ol>
+  </section>
+  <section class="panel"><h2>Successor handoff · two original photos</h2>
+    <div class="actions">
+      <label>Bus <select id="sign-key"><option>R1</option><option>R2</option><option>R3</option><option>C1</option><option>C2</option><option>C3</option></select></label>
+      <label>Lamp <select id="sign-lamp"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select></label>
+      <label>First beat <input id="sign-beat-1" type="number" min="1" step="1" placeholder="beat"></label>
+      <label>First original PNG <input id="sign-png-1" type="file" accept="image/png"></label>
+      <label>Second beat <input id="sign-beat-2" type="number" min="1" step="1" placeholder="beat"></label>
+      <label>Second original PNG <input id="sign-png-2" type="file" accept="image/png"></label>
+    </div>
+    <div class="actions"><button id="sign-off">Judge both directions</button></div>
+    <p id="sign-result" class="live"></p>
+    <ol id="sign-detail" class="plan-list"></ol>
+  </section>
 </main><script type="module" src="src/app.mjs"></script></body></html>

@@ -3,6 +3,8 @@ import {apply,wedge} from './pulse.mjs';
 import {desk} from './station.mjs';
 import {height,photo,verifyPhoto,width} from './plate.mjs';
 import {csv,load,replay,save} from './session.mjs';
+import {planOrder} from './planner.mjs';
+import {signOffCanvas} from './handoff-ui.mjs';
 
 const get=id=>document.getElementById(id);
 let current=mount('intact');
@@ -50,5 +52,43 @@ bind('verify',async file=>{
     const context=image().getContext('2d');context.drawImage(bitmap,0,0);
     const result=verifyPhoto(selected(),context.getImageData(0,0,width,height).data);notice('audit',result,result.includes('differs'));
   }finally{bitmap.close();}
+});
+function listItem(text){const item=document.createElement('li');item.textContent=text;return item;}
+get('plan').addEventListener('click',()=>{
+  const cap=Number(get('cap').value);
+  const order=planOrder({source:current.source,cap,target:['A','B','F']});
+  const chosen=order.chosen;
+  get('plan-result').textContent=`Adopt ${chosen.sequence.join(' → ')} · ${chosen.presses} real beat(s) · ${chosen.full} fully verified contact(s) · ${chosen.touched} contacts touched · ends on ${chosen.final.join('')}`;
+  get('plan-frontier').replaceChildren(...order.frontier.map(item=>listItem(
+    `${item.presses} beat(s) · ${item.full} full · ${item.touched} touched · ${item.sequence.join(' → ')}`)));
+  notice('feedback',`Draft prepared for the ${cap}-beat cap; press the bus keys on the panel to execute it for real.`);
+});
+const readPng=input=>new Promise(resolve=>{
+  const file=input.files[0];
+  if(!file)return resolve(null);
+  createImageBitmap(file).then(bitmap=>{
+    try{
+      const context=image().getContext('2d');context.drawImage(bitmap,0,0);
+      const imageData=context.getImageData(0,0,bitmap.width,bitmap.height);
+      resolve({width:bitmap.width,height:bitmap.height,rgba:imageData.data});
+    }finally{bitmap.close();}
+  }).catch(error=>resolve({broken:error.message,width:0,height:0}));
+});
+get('sign-off').addEventListener('click',async()=>{
+  const key=get('sign-key').value,lamp=get('sign-lamp').value;
+  const slot=async(beatId,pngId)=>{
+    const beat=Number(get(beatId).value);
+    if(!beat)return {beat:null,image:null};
+    return {beat,image:await readPng(get(pngId))};
+  };
+  try{
+    const result=signOffCanvas({state:current,key,lamp,
+      first:await slot('sign-beat-1','sign-png-1'),
+      second:await slot('sign-beat-2','sign-png-2')});
+    get('sign-result').textContent=`${result.contact} · ${result.decision.toUpperCase()} · ${result.reason}`;
+    get('sign-result').dataset.error=String(result.decision==='rejected');
+    get('sign-detail').replaceChildren(...result.photos.map(photo=>listItem(
+      `${photo.slot} · beat ${photo.beat ?? '-'}${photo.key?` · ${photo.key}`:''} · ${photo.result} · ${photo.reason}`)));
+  }catch(error){notice('sign-result',error.message,true);}
 });
 render();

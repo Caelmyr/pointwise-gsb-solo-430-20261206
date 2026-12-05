@@ -1,0 +1,85 @@
+{
+  "schema": "row-contact@1",
+  "current": {
+    "source": "intact",
+    "lights": [
+      "A",
+      "B",
+      "F"
+    ],
+    "wedge": false,
+    "history": [
+      {
+        "kind": "pulse",
+        "key": "C1",
+        "contacted": [
+          "A",
+          "D",
+          "G"
+        ],
+        "later": [
+          "A",
+          "D",
+          "G",
+          "I"
+        ],
+        "earlier": [
+          "I"
+        ]
+      },
+      {
+        "kind": "pulse",
+        "key": "C1",
+        "contacted": [
+          "A",
+          "D",
+          "G"
+        ],
+        "later": [
+          "I"
+        ],
+        "earlier": [
+          "A",
+          "D",
+          "G",
+          "I"
+        ]
+      },
+      {
+        "kind": "pulse",
+        "key": "C3",
+        "contacted": [
+          "C",
+          "F",
+          "I"
+        ],
+        "later": [
+          "C",
+          "F"
+        ],
+        "earlier": [
+          "I"
+        ]
+      },
+      {
+        "kind": "pulse",
+        "key": "R1",
+        "contacted": [
+          "A",
+          "B",
+          "C"
+        ],
+        "later": [
+          "A",
+          "B",
+          "F"
+        ],
+        "earlier": [
+          "C",
+          "F"
+        ]
+      }
+    ]
+  },
+  "archive": []
+}
